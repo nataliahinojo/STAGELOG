@@ -1,0 +1,5 @@
+# Archivos que no deben verse desde el navegador
+<FilesMatch "(^\.|\.md$)">
+    Require all denied
+</FilesMatch>
+Options -Indexes

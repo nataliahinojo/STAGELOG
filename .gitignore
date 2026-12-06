@@ -1,0 +1,4 @@
+config/config.php
+esp32/stagelog_lector/secretos.h
+*.log
+.DS_Store
