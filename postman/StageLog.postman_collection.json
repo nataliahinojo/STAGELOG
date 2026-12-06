@@ -1,0 +1,51 @@
+{
+  "info": {
+    "name": "StageLog API · Incremento 1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base", "value": "http://localhost/stagelog/public/api" },
+    { "key": "token", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Ping (200)",
+      "request": { "method": "GET", "url": "{{base}}/ping" }
+    },
+    {
+      "name": "Lectura de un equipo conocido (201)",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/lecturas",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"uid\": \"04:A3:1B:2C:9D:5E:80\"}" }
+      }
+    },
+    {
+      "name": "Lectura de un UID desconocido (201, equipo null)",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/lecturas",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"uid\": \"DEADBEEF\"}" }
+      }
+    },
+    {
+      "name": "UID no válido (422)",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/lecturas",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"uid\": \"hola\"}" }
+      }
+    },
+    {
+      "name": "Sin token (401)",
+      "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "{{base}}/ping" }
+    }
+  ]
+}
